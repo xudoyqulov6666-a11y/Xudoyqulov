@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cyber Security Test</title>
+
+<style>
+
+:root{
+    --bg:#020617;
+    --card:#0f172a;
+    --card2:#111827;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --blue:#38bdf8;
+    --purple:#8b5cf6;
+    --green:#22c55e;
+    --red:#ef4444;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,sans-serif;
+    background:
+    radial-gradient(circle at top left,#0f172a,#020617 60%);
+    color:white;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:35px;
+    animation:fade .7s ease;
+}
+
+.logo{
+    width:120px;
+    height:120px;
+    margin:auto;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+
+    background:
+    linear-gradient(135deg,#06b6d4,#3b82f6,#8b5cf6);
+
+    box-shadow:
+    0 0 40px rgba(59,130,246,.5),
+    0 0 90px rgba(139,92,246,.3);
+
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:52px;
+    font-weight:900;
+
+    background:
+    linear-gradient(90deg,#22d3ee,#3b82f6,#8b5cf6);
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.card{
+    background:rgba(15,23,42,.85);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:28px;
+    backdrop-filter:blur(14px);
+    box-shadow:
+    0 0 30px rgba(0,0,0,.3);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+    margin-top:25px;
+}
+
+.select-box{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.select-box label{
+    color:#cbd5e1;
+    font-size:15px;
+}
+
+.select-box select{
+    background:#0b1220;
+    color:white;
+    border:1px solid #1e293b;
+    padding:15px;
+    border-radius:15px;
+    outline:none;
+    font-size:15px;
+}
+
+.start-btn{
+    width:100%;
+    margin-top:30px;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    font-size:18px;
+    font-weight:700;
+    color:white;
+    cursor:pointer;
+
+    background:
+    linear-gradient(90deg,#06b6d4,#3b82f6,#8b5cf6);
+
+    transition:.3s;
+}
+
+.start-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:
+    0 0 30px rgba(59,130,246,.4);
+}
+
+.hidden{
+    display:none;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.stat{
+    flex:1;
+    min-width:180px;
+
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+
+    padding:18px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.stat h2{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.green{
+    color:#4ade80;
+}
+
+.red{
+    color:#f87171;
+}
+
+.blue{
+    color:#38bdf8;
+}
+
+.question{
+    margin-bottom:25px;
+
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:22px;
+    padding:25px;
+
+    animation:fade .4s ease;
+}
+
+.question h3{
+    margin-bottom:20px;
+    line-height:1.7;
+}
+
+.option{
+    background:#0b1220;
+    border:2px solid transparent;
+
+    padding:16px;
+    border-radius:16px;
+
+    margin-bottom:14px;
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.option:hover{
+    border-color:#38bdf8;
+    transform:translateX(4px);
+}
+
+.option.correct{
+    background:#14532d;
+    border-color:#22c55e;
+}
+
+.option.wrong{
+    background:#7f1d1d;
+    border-color:#ef4444;
+}
+
+.option.disabled{
+    pointer-events:none;
+    opacity:.9;
+}
+
+.finish-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    margin-top:20px;
+
+    background:
+    linear-gradient(90deg,#22c55e,#16a34a);
+
+    color:white;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.result{
+    text-align:center;
+}
+
+.result h1{
+    font-size:70px;
+    margin:20px 0;
+
+    background:
+    linear-gradient(90deg,#22c55e,#4ade80);
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+}
+
+.analysis{
+    text-align:left;
+    margin-top:35px;
+}
+
+.analysis-item{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:18px;
+}
+
+.analysis-item h4{
+    margin-bottom:12px;
+    color:#f87171;
+}
+
+.analysis-item p{
+    line-height:1.7;
+    color:#cbd5e1;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:700px){
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .result h1{
+        font-size:48px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- MENU -->
+
+<div id="menuScreen">
+
+<div class="hero">
+
+<div class="logo">
+🛡️
+</div>
+
+<h1>Cyber Security Test</h1>
+
+<p>
+Kiberxavfsizlik bo‘yicha professional interaktiv test tizimi.
+Bilimingizni tekshiring va natijalarni real vaqt rejimida kuzating.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="grid">
+
+<div class="select-box">
+<label>Bo‘lim tanlang</label>
+
+<select id="topicSelect"></select>
+</div>
+
+<div class="select-box">
+<label>Test hajmi</label>
+
+<select id="countSelect">
+<option value="10">10 ta</option>
+<option value="20">20 ta</option>
+<option value="30">30 ta</option>
+<option value="50">50 ta</option>
+</select>
+</div>
+
+</div>
+
+<button class="start-btn" onclick="startTest()">
+🚀 Testni boshlash
+</button>
+
+</div>
+
+</div>
+
+<!-- TEST -->
+
+<div id="testScreen" class="hidden">
+
+<div class="topbar">
+
+<div class="stat">
+<h2 class="green" id="correctCount">0</h2>
+<p>To‘g‘ri</p>
+</div>
+
+<div class="stat">
+<h2 class="red" id="wrongCount">0</h2>
+<p>Xato</p>
+</div>
+
+<div class="stat">
+<h2 class="blue" id="timer">00:00</h2>
+<p>Vaqt</p>
+</div>
+
+</div>
+
+<div id="questionsArea"></div>
+
+<button class="finish-btn" onclick="finishTest()">
+🏁 Testni yakunlash
+</button>
+
+</div>
+
+<!-- RESULT -->
+
+<div id="resultScreen" class="hidden">
+
+<div class="card result">
+
+<h2>Natija</h2>
+
+<h1 id="scoreText">
+0%
+</h1>
+
+<p id="summary"></p>
+
+<div class="analysis" id="analysis"></div>
+
+<button class="start-btn"
+onclick="location.reload()">
+🔄 Qayta boshlash
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="questions.js"></script>
+
+<script>
+
+let currentQuestions = [];
+let correct = 0;
+let wrong = 0;
+
+let seconds = 0;
+let timerInterval;
+
+function shuffle(arr){
+
+    for(let i = arr.length - 1; i > 0; i--){
+
+        const j =
+        Math.floor(Math.random() * (i + 1));
+
+        [arr[i], arr[j]] =
+        [arr[j], arr[i]];
+    }
+
+    return arr;
+}
+
+window.onload = () => {
+
+    const select =
+    document.getElementById("topicSelect");
+
+    select.innerHTML =
+    `<option value="all">
+        Barcha bo‘limlar
+    </option>`;
+
+    topics.forEach(t => {
+
+        select.innerHTML += `
+        <option value="${t.id}">
+            ${t.name}
+        </option>`;
+    });
+
+};
+
+function startTimer(){
+
+    timerInterval = setInterval(() => {
+
+        seconds++;
+
+        const m =
+        String(Math.floor(seconds / 60))
+        .padStart(2,"0");
+
+        const s =
+        String(seconds % 60)
+        .padStart(2,"0");
+
+        document.getElementById("timer")
+        .innerText = `${m}:${s}`;
+
+    },1000);
+
+}
+
+function startTest(){
+
+    correct = 0;
+    wrong = 0;
+
+    seconds = 0;
+
+    document.getElementById("correctCount")
+    .innerText = 0;
+
+    document.getElementById("wrongCount")
+    .innerText = 0;
+
+    const topic =
+    document.getElementById("topicSelect").value;
+
+    const count =
+    parseInt(
+        document.getElementById("countSelect").value
+    );
+
+    let all = [];
+
+    if(topic === "all"){
+
+        Object.values(questionsDB)
+        .forEach(a => all = all.concat(a));
+
+    }else{
+
+        all =
+        [...questionsDB[topic]];
+    }
+
+    shuffle(all);
+
+    currentQuestions =
+    all.slice(0,count);
+
+    document.getElementById("menuScreen")
+    .classList.add("hidden");
+
+    document.getElementById("testScreen")
+    .classList.remove("hidden");
+
+    renderQuestions();
+
+    startTimer();
+}
+
+function renderQuestions(){
+
+    const area =
+    document.getElementById("questionsArea");
+
+    area.innerHTML = "";
+
+    currentQuestions.forEach((q,index)=>{
+
+        const div =
+        document.createElement("div");
+
+        div.className = "question";
+
+        let options =
+        shuffle([...q.o]);
+
+        div.innerHTML = `
+        <h3>
+        ${index+1}. ${q.q}
+        </h3>
+
+        ${options.map(opt => `
+        <div class="option"
+        onclick="checkAnswer(this,
+        '${opt}',
+        '${q.a.replace(/'/g,"")}')">
+
+        ${opt}
+
+        </div>
+        `).join("")}
+        `;
+
+        area.appendChild(div);
+
+    });
+
+}
+
+function checkAnswer(el,selected,correctAnswer){
+
+    const parent =
+    el.parentElement;
+
+    const options =
+    parent.querySelectorAll(".option");
+
+    if(parent.dataset.done)
+    return;
+
+    parent.dataset.done = "true";
+
+    options.forEach(o => {
+
+        o.classList.add("disabled");
+
+        if(o.innerText.trim() === correctAnswer){
+
+            o.classList.add("correct");
+        }
+
+    });
+
+    if(selected === correctAnswer){
+
+        correct++;
+
+        document.getElementById("correctCount")
+        .innerText = correct;
+
+    }else{
+
+        wrong++;
+
+        el.classList.add("wrong");
+
+        document.getElementById("wrongCount")
+        .innerText = wrong;
+    }
+
+}
+
+function finishTest(){
+
+    clearInterval(timerInterval);
+
+    document.getElementById("testScreen")
+    .classList.add("hidden");
+
+    document.getElementById("resultScreen")
+    .classList.remove("hidden");
+
+    const total =
+    currentQuestions.length;
+
+    const percent =
+    Math.round((correct / total) * 100);
+
+    document.getElementById("scoreText")
+    .innerText = percent + "%";
+
+    document.getElementById("summary")
+    .innerHTML = `
+    Siz <b>${correct}</b> ta
+    savolni to‘g‘ri ishladingiz.
+
+    <br><br>
+
+    ❌ Xato:
+    <b>${wrong}</b>
+
+    <br><br>
+
+    ⏱ Vaqt:
+    <b>${document.getElementById("timer").innerText}</b>
+    `;
+
+    const analysis =
+    document.getElementById("analysis");
+
+    analysis.innerHTML =
+    `<h2 style="margin-bottom:20px;">
+    Xato qilingan savollar
+    </h2>`;
+
+    currentQuestions.forEach((q,index)=>{
+
+        const selected =
+        document.querySelectorAll(".question")[index]
+        .querySelector(".wrong");
+
+        if(selected){
+
+            analysis.innerHTML += `
+            <div class="analysis-item">
+
+            <h4>
+            ${index+1}. ${q.q}
+            </h4>
+
+            <p>
+            ✅ To‘g‘ri javob:
+            <b style="color:#4ade80;">
+            ${q.a}
+            </b>
+            </p>
+
+            </div>
+            `;
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
